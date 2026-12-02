@@ -25,14 +25,12 @@ pipeline {
             steps { bat 'minikube image load mon-app:latest' }
         }
 
-        stage('5. Deployer sur Kubernetes') {
-            steps {
-                bat '''
-                    kubectl apply -f KS8/app.yaml
-                    kubectl rollout restart deployment/mon-app
-                    kubectl rollout status deployment/mon-app --timeout=120s
-                '''
-            }
-        }
+       stage('5. Deployer sur Kubernetes') {
+    steps {
+        bat 'kubectl apply -f KS8/app.yaml'
+        bat 'kubectl rollout restart deployment/mon-app'
+        bat 'kubectl rollout status deployment/mon-app --timeout=120s'
+    }
+}
     }
 }
