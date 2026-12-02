@@ -1,6 +1,11 @@
 pipeline {
     agent any
-
+ 
+    environment {
+        PATH = "C:\\Users\\bmd\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;C:\\ProgramData\\chocolatey\\bin;C:\\Windows\\System32;${env.PATH}"
+        KUBECONFIG = "C:\\Users\\bmd\\.kube\\config"
+    }
+ 
     stages {
         stage('1. Recuperer le code') {
             steps { checkout scm }
