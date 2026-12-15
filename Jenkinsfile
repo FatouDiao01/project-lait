@@ -14,7 +14,11 @@ pipeline {
         stage('2. Construire l image') {
             steps { bat 'docker build -t mon-app:latest .' }
         }
-
+        stage('DEBUG - Vérifier dist dans l image') {
+            steps {
+                bat 'docker run --rm mon-app:latest ls /usr/share/nginx/html'
+                  }
+}
         stage('3. Scanner les vulnerabilites') {
             steps {
                 bat 'docker run --rm -v //var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --severity HIGH,CRITICAL mon-app:latest'
