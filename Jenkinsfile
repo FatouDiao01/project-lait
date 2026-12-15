@@ -16,7 +16,10 @@ pipeline {
         }
         stage('DEBUG - Vérifier dist dans l image') {
             steps {
-                bat 'docker run --rm mon-app:latest ls /usr/share/nginx/html'
+                 bat '''
+                 set DOCKER_BUILDKIT=1
+                 docker build -t mon-app:latest .
+                     '''
                   }
 }
         stage('3. Scanner les vulnerabilites') {
