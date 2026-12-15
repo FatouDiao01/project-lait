@@ -1,24 +1,29 @@
-
 # ---- BUILD STAGE ----
-FROM node:18 AS build
+FROM node:20 AS build
 WORKDIR /app
 
-# Étape 1 : copier uniquement les fichiers qui influencent les dépendances
+# Copier les fichiers de dépendances
 COPY package*.json ./
 
-# Étape 2 : installer les dépendances (dev inclus)
+# Installer les dépendances
 RUN npm ci --include=dev
 
-# Étape 3 : copier uniquement le code nécessaire
+# Copier les fichiers du projet
+COPY index.html .
+COPY vite.config.ts .
+COPY tsconfig.json .
+COPY tsconfig.app.json .
+COPY tsconfig.node.json .
+COPY postcss.config.js .
+COPY tailwind.config.js .
+COPY eslint.config.js .
+
 COPY src ./src
 
-# Étape 4 : construire le projet
+# Build Vite
 RUN npm run build
 
 # ---- NGINX STAGE ----
 FROM nginx:alpine
-
-# Copier uniquement le résultat final
 COPY --from=build /app/dist /usr/share/nginx/html
-
 EXPOSE 80
