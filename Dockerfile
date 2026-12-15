@@ -11,7 +11,6 @@ RUN npm ci --include=dev
 
 # Étape 3 : copier uniquement le code nécessaire
 COPY src ./src
-COPY public ./public
 
 # Étape 4 : construire le projet
 RUN npm run build
